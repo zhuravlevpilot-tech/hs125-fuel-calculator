@@ -1,5 +1,5 @@
 const PREFIX = 'hs125-fuel-' + self.registration.scope + '-';
-const CACHE = PREFIX + 'v3.18-icon2';
+const CACHE = PREFIX + 'v3.19-icon2';
 const base = self.registration.scope;
 const urls = ['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'].map(p=>new URL(p,base).href);
 self.addEventListener('install', event => {
