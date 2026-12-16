@@ -75,8 +75,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 </head><body>
-<details class="version-details title-details"><summary><h1 class="app-title"><span class="app-name">Fuel calculator</span><span class="aircraft-name">HS-125-800XP</span></h1></summary><div class="version-info"><div class="about-title">Fuel calculator HS-125-800XP</div><div class="about-version">Offline v3.14 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="sub">Топливный калькулятор. Использовать только для дополнительного расчёта. Версия 3.14.</div>
+<details class="version-details title-details"><summary><h1 class="app-title"><span class="app-name">Fuel calculator</span><span class="aircraft-name">HS-125-800XP</span></h1></summary><div class="version-info"><div class="about-title">Fuel calculator HS-125-800XP</div><div class="about-version">Offline v3.15 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="sub">Топливный калькулятор. Использовать только для дополнительного расчёта. Версия 3.15.</div>
 <div class="panel"><h2>Параметры полёта</h2><div class="grid">
+<div class="field-row single">
+<label for="nm" class="field-caption left">Протяженность маршрута, NM</label>
+<input class="left" id="nm" type="number" inputmode="decimal" min="1" max="5000" step="1" value="900">
+</div>
 <div class="field-row">
 <label for="tow" class="field-caption left">Взлётная масса, lb</label>
 <label for="fl" class="field-caption right">Эшелон полёта</label>
@@ -95,10 +99,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <select class="left" id="wind"></select>
 <select class="right" id="temp"></select>
 </div>
-<div class="field-row single">
-<label for="nm" class="field-caption left">Протяженность маршрута, NM</label>
-<input class="left" id="nm" type="number" inputmode="decimal" min="1" max="5000" step="1" value="900">
-</div>
+
 </div>
 <div class="hint" id="mainFLHint" aria-live="polite"></div><div class="hint" id="rangeHint" aria-live="polite"></div>
 <details id="altnDetails"><summary><span class="altn-summary-main"><span class="altn-summary-title">Запасной аэродром</span><span class="altn-summary-pill">Введи параметры</span><span id="altnState"></span></span></summary>
