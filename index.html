@@ -37,17 +37,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .app-name,.aircraft-name{display:block;white-space:nowrap;}
 .aircraft-name{font-size:.88em;margin-top:3px;}
 
-#altnDetails{margin-top:18px;border:1.5px solid #4d6d96;border-radius:22px;padding:12px;background:linear-gradient(180deg,#122741 0%,#102136 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-#altnDetails>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px 12px;align-items:start;padding:14px 16px;border:1.5px solid #5a7cac;border-radius:18px;background:linear-gradient(180deg,#183556 0%,#132a45 100%);font-size:18px;line-height:1.25;font-weight:740;color:#dfeeff}
+/* ALTN: one centered column, full-width button, no side marker. */
+#altnDetails{margin-top:16px;border:0;border-radius:22px;padding:10px;background:#14283b}
+#altnDetails>summary{list-style:none;cursor:pointer;display:block;padding:12px;border:1.5px solid #516f96;border-radius:18px;background:#142c47;color:#ecf2fb;text-align:center}
 #altnDetails>summary::-webkit-details-marker{display:none}
-#altnDetails>summary::before{content:'▸';display:block;grid-column:1;grid-row:1 / span 3;align-self:center;justify-self:center;color:#8fc3ff;font-size:18px;line-height:1;transform:translateY(-.5px)}
-#altnDetails>summary{position:relative}
-#altnDetails>summary .altn-summary-main{display:flex;flex-direction:column;align-items:flex-start;min-width:0;grid-column:2}
-#altnDetails>summary .altn-summary-title{display:block;line-height:1.18;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none;-webkit-hyphens:none}
-#altnState{display:block;font-size:12px;font-weight:500;color:#b9c8db;margin-top:8px;padding-left:0}
-.altn-summary-pill{display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin-top:12px;padding:7px 14px;border-radius:999px;background:rgba(106,168,240,.18);border:1px solid rgba(143,195,255,.42);color:#d5ebff;font-size:13px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+#altnDetails>summary::marker{content:''}
+#altnDetails>summary::before,#altnDetails>summary::after{content:none;display:none}
+#altnDetails>summary .altn-summary-main{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;gap:10px}
+#altnDetails>summary .altn-summary-title{display:block;width:100%;text-align:center;white-space:nowrap;word-break:normal;overflow-wrap:normal;hyphens:none;font-size:clamp(14px,4.6vw,18px);line-height:1.25;font-weight:750}
+#altnDetails>summary .altn-summary-pill{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:48px;margin:0;padding:10px 6px;border:1px solid #597eaa;border-radius:14px;background:#244668;color:#d5ebff;font-size:clamp(14px,4.5vw,18px);font-weight:700;line-height:1.2;white-space:nowrap}
+#altnDetails>summary:focus-visible{outline:2px solid #8fc3ff;outline-offset:2px}
+#altnState{display:block;text-align:center;font-size:12px;font-weight:500;color:#b9c8db;line-height:1.3}
+#altnState:empty{display:none}
 #altnDetails[open]>summary{margin-bottom:14px}
-#altnDetails[open]>summary::before{transform:rotate(90deg) translateX(-1px)}
 #altnDetails .grid{gap:16px}
 #altnDetails .field-row{grid-template-rows:minmax(46px,auto) 74px;column-gap:16px;row-gap:12px}
 #altnDetails .field-caption{font-size:16px;line-height:1.28;white-space:normal;word-break:keep-all!important;overflow-wrap:normal!important;hyphens:none;-webkit-hyphens:none;margin:0}
@@ -59,21 +61,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 #altfuel:disabled{opacity:.55}
 #altnDetails .hint{font-size:12px;line-height:1.5;margin-top:10px}
 #altnDetails .hint + .hint{margin-top:8px}
-@media (max-width:700px){#altnDetails>summary{font-size:17px;padding:13px 14px}#altnDetails .field-row{grid-template-rows:minmax(48px,auto) 68px}#altnDetails .field-caption{font-size:15px}.altn-summary-pill{font-size:12.5px;min-height:30px;padding:7px 13px;margin-top:10px}}
-@media (max-width:520px){#altnDetails{padding:10px}#altnDetails>summary{padding:12px 13px;border-radius:16px;font-size:16px;grid-template-columns:18px minmax(0,1fr);gap:8px 10px}#altnDetails .grid{gap:14px}#altnDetails .field-row{grid-template-rows:minmax(64px,auto) 62px;column-gap:14px;row-gap:10px}#altnDetails .field-row.single{grid-template-rows:auto 62px}#altnDetails .field-caption{font-size:14px;line-height:1.25}#altnDetails .field-row>input,#altnDetails .field-row>select{font-size:clamp(18px,6vw,22px);padding:12px 14px}#altnDetails .hint{font-size:11.5px}#altnDetails .alt-actions{font-size:14px;padding:11px 12px}.altn-summary-pill{font-size:12px;min-height:28px;padding:6px 12px;margin-top:10px}}
-
-/* Compact ALTN control; one shared content column. */
-#altnDetails>summary .altn-summary-main{width:100%;align-items:stretch;}
-#altnDetails>summary .altn-summary-title{width:100%;}
-#altnDetails>summary .altn-summary-pill{width:100%;min-width:0;min-height:44px;border-radius:14px;font-size:clamp(13px,3.8vw,16px);padding:10px 8px;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none;}
-#altnState:empty{display:none;}
-
-/* Keep the ALTN heading on a single line, without changing the button. */
-#altnDetails>summary .altn-summary-main{container-type:inline-size;}
-#altnDetails>summary .altn-summary-title{white-space:nowrap;text-align:center;font-size:clamp(12px,7.6cqi,18px);line-height:1.18;}
-#altnDetails>summary{padding-top:10px;padding-bottom:10px;}
-#altnDetails>summary .altn-summary-pill{margin-top:8px;}
-@media(max-width:520px){#altnDetails>summary .altn-summary-title{font-size:clamp(12px,7.6cqi,16px);}}
+@media(max-width:700px){#altnDetails .field-row{grid-template-rows:minmax(48px,auto) 68px}#altnDetails .field-caption{font-size:15px}}
+@media(max-width:520px){#altnDetails{padding:8px}#altnDetails>summary{padding:10px;border-radius:16px}#altnDetails .grid{gap:14px}#altnDetails .field-row{grid-template-rows:minmax(64px,auto) 62px;column-gap:14px;row-gap:10px}#altnDetails .field-row.single{grid-template-rows:auto 62px}#altnDetails .field-caption{font-size:14px;line-height:1.25}#altnDetails .field-row>input,#altnDetails .field-row>select{font-size:clamp(18px,6vw,22px);padding:12px 14px}#altnDetails .hint{font-size:11.5px}#altnDetails .alt-actions{font-size:14px;padding:11px 12px}}
 </style><meta name="theme-color" content="#081325">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -82,7 +71,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 </head><body>
-<details class="version-details title-details"><summary><h1 class="app-title"><span class="app-name">Fuel calculator</span><span class="aircraft-name">HS-125-800XP</span></h1></summary><div class="version-info"><div class="about-title">Fuel calculator HS-125-800XP</div><div class="about-version">Offline v3.2 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="sub">Топливный калькулятор. Использовать только для дополнительного расчёта. Версия 3.2.</div>
+<details class="version-details title-details"><summary><h1 class="app-title"><span class="app-name">Fuel calculator</span><span class="aircraft-name">HS-125-800XP</span></h1></summary><div class="version-info"><div class="about-title">Fuel calculator HS-125-800XP</div><div class="about-version">Offline v3.3 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="sub">Топливный калькулятор. Использовать только для дополнительного расчёта. Версия 3.3.</div>
 <div class="panel"><h2>Параметры полёта</h2><div class="grid">
 <div class="field-row">
 <label for="tow" class="field-caption left">Взлётная масса, lb</label>
