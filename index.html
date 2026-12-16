@@ -67,6 +67,27 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .trip-summary .trip-separator{height:1px;background:#334863;margin:14px 0 10px}.trip-summary .hero{color:var(--text)}.trip-summary .muted{overflow-wrap:normal;word-break:normal;hyphens:none}
 .block-altn-note{word-break:normal;overflow-wrap:normal;hyphens:none;-webkit-hyphens:none}
 .block-altn-included{margin-top:10px;font-size:14px;line-height:1.45;color:var(--ok)}
+
+/* Tall flight-level picker; native selects remain the source of truth. */
+.field-row>select.fl-native[hidden]{display:none!important}
+.field-row>.fl-trigger{grid-row:2;display:flex;align-items:center;justify-content:space-between;gap:4px;box-sizing:border-box;width:100%;min-width:0;height:100%;min-height:0;max-height:100%;margin:0;padding:10px 12px;border:1.5px solid var(--field-border);border-radius:20px;background:linear-gradient(180deg,#05172e,#04142b);color:#fff;font-size:28px;font-weight:400;line-height:1.15;text-align:left;white-space:nowrap}
+.fl-trigger span{min-width:0}.fl-trigger svg{width:20px;height:20px;flex:none}
+.fl-trigger:focus-visible,.fl-choice:focus-visible,.fl-close:focus-visible{outline:2px solid #9fcbff;outline-offset:-3px}
+.fl-dialog{position:fixed;inset:0;margin:auto;width:min(calc(100% - 28px),440px);max-width:440px;max-height:86vh;max-height:86dvh;padding:0;border:1px solid #516f96;border-radius:22px;background:#14283b;color:var(--text);overflow:hidden;box-shadow:0 16px 64px #0008}
+.fl-dialog:not([open]){display:none}.fl-dialog[open]{display:flex;flex-direction:column}
+.fl-dialog::backdrop{background:rgba(3,10,21,.72)}
+.fl-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid #334863;flex:none}
+.fl-dialog-head strong{font-size:19px;line-height:1.25}
+.fl-dialog .fl-close{width:auto;min-height:40px;margin:0;padding:6px 12px;background:#244668;color:#d5ebff;font-size:16px;font-weight:600;border-radius:10px}
+.fl-list{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:0;padding:4px 12px;flex:1 1 auto}
+.fl-dialog .fl-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;margin:0;padding:7px 12px;border:0;border-radius:0;border-bottom:1px solid #334863;background:transparent;color:var(--text);font-size:22px;font-weight:500;line-height:1.2;text-align:left;font-variant-numeric:tabular-nums}
+.fl-dialog .fl-choice:last-child{border-bottom:0}
+.fl-dialog .fl-choice[aria-pressed=true]{background:#244668;color:#b5ebff;border-radius:9px}
+.fl-dialog .fl-choice:disabled{color:#8290a2;opacity:.58;background:transparent;cursor:not-allowed}
+.fl-dialog-note{padding:9px 15px 12px;border-top:1px solid #334863;color:var(--muted);font-size:12px;line-height:1.35;flex:none}
+@media(max-width:700px){.field-row>.fl-trigger{font-size:24px}}
+@media(max-width:520px){.field-row>.fl-trigger{font-size:clamp(15px,4.2vw,22px);border-radius:18px;padding:10px 10px}#altnDetails .field-row>.fl-trigger{font-size:clamp(18px,6vw,22px)}}
+
 </style><meta name="theme-color" content="#081325">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -75,7 +96,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 </head><body>
-<details class="version-details title-details"><summary><h1 class="app-title"><span class="app-name">Fuel calculator</span><span class="aircraft-name">HS-125-800XP</span></h1></summary><div class="version-info"><div class="about-title">Fuel calculator HS-125-800XP</div><div class="about-version">Offline v3.15 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="sub">Топливный калькулятор. Использовать только для дополнительного расчёта. Версия 3.15.</div>
+<details class="version-details title-details"><summary><h1 class="app-title"><span class="app-name">Fuel calculator</span><span class="aircraft-name">HS-125-800XP</span></h1></summary><div class="version-info"><div class="about-title">Fuel calculator HS-125-800XP</div><div class="about-version">Offline v3.16 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="sub">Топливный калькулятор. Использовать только для дополнительного расчёта. Версия 3.16.</div>
 <div class="panel"><h2>Параметры полёта</h2><div class="grid">
 <div class="field-row single">
 <label for="nm" class="field-caption left">Протяженность маршрута, NM</label>
@@ -315,7 +336,54 @@ function updateHint(){let el=$('rangeHint');try{let p=read(true),rs=domainRanges
 function updateAltUI(){let active=altnActive();$('altfuel').disabled=active;$('altnState').textContent=active?'Включён в общий расчёт':(Number($('altfuel').value)>0?'ALTN Fuel введено вручную':'');$('altmass').readOnly=!$('altmanual').checked;$('altMassHint').textContent=$('altmanual').checked?'Введите фактическую массу на ВПР. При несовпадении с основным расчётом итог — оценка заданного сценария.':'Примечание: Масса на 1500 ft в конце основного сектора берётся за основу расчёта как масса на ВПР.';}
 function resetResult(){if(!$('altmanual').checked)$('altmass').value='';updateAltUI();$('result').innerHTML='<div class="muted">Параметры изменены. Нажмите «Рассчитать».</div>';updateAvailability();updateHint();}
 function init(){for(let t=-15;t<=20;t+=5) $('temp').add(new Option('ISA '+(t>0?'+':'')+t+' °C',t));$('temp').value='0';for(let w=-160;w<=160;w+=10) $('wind').add(new Option(w<0?'Встречный '+(-w)+' kt':w>0?'Попутный '+w+' kt':'Штиль (0 kt)',w));$('wind').value='0';$('altwind').innerHTML=$('wind').innerHTML;$('altwind').value='0';$('alttemp').innerHTML=$('temp').innerHTML;$('alttemp').value='0';setFL(330);updateAltUI();const correctionInput=$('correction');correctionInput.addEventListener('input',()=>showCorrectionPercent(correctionInput));correctionInput.addEventListener('focus',()=>{const end=correctionInput.value.replace(/%$/,'').length;correctionInput.setSelectionRange(0,end);});correctionInput.addEventListener('click',()=>{const end=correctionInput.value.replace(/%$/,'').length;if(correctionInput.selectionStart>end)correctionInput.setSelectionRange(end,end);});document.querySelectorAll('input,select').forEach(e=>{if(e.id!=='mach')e.addEventListener(e.tagName==='SELECT'?'change':'input',resetResult);});$('mach').addEventListener('change',()=>{setFL();resetResult();});$('go').addEventListener('click',display);updateAvailability();updateHint();}
-if(typeof document!=='undefined')init();
+
+/* Presentation only: preserve native select values and disabled flags. */
+function setupFlightLevelPicker(){
+  if(typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return;
+  const dialog=document.createElement('dialog');
+  dialog.className='fl-dialog';dialog.setAttribute('aria-labelledby','fl-picker-title');
+  dialog.innerHTML='<div class="fl-dialog-head"><strong id="fl-picker-title">Эшелон полёта</strong><button type="button" class="fl-close" autofocus>Закрыть</button></div><div class="fl-list" aria-label="Эшелоны полёта"></div><div class="fl-dialog-note">Недоступные эшелоны обозначены менее контрастно.</div>';
+  document.body.append(dialog);
+  const list=dialog.querySelector('.fl-list'),title=dialog.querySelector('strong'),close=dialog.querySelector('.fl-close');
+  let active=null,trigger=null;
+  function sync(select,button){const option=select.options[select.selectedIndex];button.querySelector('span').textContent=option&&option.value?option.textContent:'Выбери FL';}
+  function populate(){
+    if(!active)return;
+    list.replaceChildren();
+    for(const option of active.options){
+      if(!option.value)continue;
+      const button=document.createElement('button');button.type='button';button.className='fl-choice';button.disabled=option.disabled;button.setAttribute('aria-pressed',String(active.value===option.value));button.title=option.title||'';
+      const label=document.createElement('span');label.textContent=option.textContent;button.append(label);
+      if(active.value===option.value){const check=document.createElement('span');check.textContent='✓';check.setAttribute('aria-hidden','true');button.append(check);}
+      button.addEventListener('click',()=>{
+        const current=Array.from(active.options).find(o=>o.value===option.value);
+        if(!current||current.disabled)return;
+        active.value=current.value;active.dispatchEvent(new Event('change',{bubbles:true}));
+        dialog.close();
+      });
+      list.append(button);
+    }
+  }
+  close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+  dialog.addEventListener('close',()=>{const b=trigger;active=null;trigger=null;if(b){b.setAttribute('aria-expanded','false');b.focus({preventScroll:true});}});
+  for(const id of ['fl','altfl']){
+    const select=document.getElementById(id);if(!select)continue;
+    const button=document.createElement('button');button.type='button';button.id=id+'-trigger';button.className='right fl-trigger';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');
+    button.innerHTML='<span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg>';
+    select.after(button);select.classList.add('fl-native');select.hidden=true;
+    const label=document.querySelector('label[for="'+id+'"]');if(label)label.htmlFor=button.id;
+    sync(select,button);
+    select.addEventListener('change',()=>sync(select,button));
+    new MutationObserver(()=>{sync(select,button);if(active===select&&dialog.open)populate();}).observe(select,{subtree:true,childList:true,attributes:true,characterData:true});
+    button.addEventListener('click',()=>{
+      active=select;trigger=button;title.textContent=id==='altfl'?'Эшелон до запасного':'Эшелон полёта';populate();button.setAttribute('aria-expanded','true');dialog.showModal();list.scrollTop=0;
+      const selected=list.querySelector('[aria-pressed="true"]');if(selected&&selected.offsetTop+selected.offsetHeight>list.clientHeight+list.offsetTop)list.scrollTop=Math.max(0,selected.offsetTop-list.offsetTop-list.clientHeight/2+selected.offsetHeight/2);
+    });
+  }
+}
+
+if(typeof document!=='undefined'){init();setupFlightLevelPicker();}
 </script><script>
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('./service-worker.js', {scope:'./',updateViaCache:'none'}).catch(e=>console.warn('Offline registration failed:',e));
