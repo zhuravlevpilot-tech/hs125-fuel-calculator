@@ -140,9 +140,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <button id="go">Рассчитать</button>
 <details id="reserveDetails"><summary>Топливные резервы и дополнительные параметры</summary><div class="grid" style="margin-top:12px">
 <div class="field-row">
-<label for="taxi" class="field-caption left">Start &amp; Taxi-out Fuel, lb</label>
+<label for="extra" class="field-caption left">EXTRA Fuel, lb</label>
 <label for="reserve" class="field-caption right">En Route Reserve Fuel, %</label>
-<input class="left" id="taxi" type="number" inputmode="decimal" min="0" value="100">
+<input class="left" id="extra" type="number" inputmode="decimal" min="0" value="0">
 <input class="right" id="reserve" type="number" inputmode="decimal" min="0" max="100" value="5">
 </div>
 <div class="field-row">
@@ -152,21 +152,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <select class="right" id="holdalt"><option value="1500">1500</option><option value="5000">5000</option><option value="10000">10 000</option></select>
 </div>
 <div class="field-row">
-<label for="holdisa" class="field-caption left">Отклонение от ISA в зоне ожидания, °C</label>
-<label for="holdai" class="field-caption right">Engine Anti-Ice (Holding)</label>
+<label for="holdisa" class="field-caption left">Отклонение от ISA, °C</label>
+<label for="holdai" class="field-caption right">ANTI-ICE (Holding)</label>
 <input class="left" id="holdisa" type="number" inputmode="decimal" min="-15" max="20" value="0">
 <select class="right" id="holdai"><option value="0">OFF</option><option value="1">ON</option></select>
 </div>
 <div class="field-row">
-<label for="altfuel" class="field-caption left">ALTN Fuel вручную, lb</label>
-<label for="extra" class="field-caption right">Дополнительное топливо, lb</label>
-<input class="left" id="altfuel" type="number" inputmode="decimal" min="0" value="0">
-<input class="right" id="extra" type="number" inputmode="decimal" min="0" value="0">
+<label for="taxi" class="field-caption left">Taxi Fuel, lb</label>
+<label for="apptime" class="field-caption right">Время захода, мин</label>
+<input class="left" id="taxi" type="number" inputmode="decimal" min="0" value="100">
+<input class="right" id="apptime" type="number" inputmode="decimal" min="0" max="120" step="1" value="5">
 </div>
 <div class="field-row">
-<label for="apptime" class="field-caption left">Время захода, мин</label>
+<label for="altfuel" class="field-caption left">ALTN Fuel вручную, lb</label>
 <label for="taxiin" class="field-caption right">Taxi-in Fuel, lb</label>
-<input class="left" id="apptime" type="number" inputmode="decimal" min="0" max="120" step="1" value="5">
+<input class="left" id="altfuel" type="number" inputmode="decimal" min="0" value="0">
 <input class="right" id="taxiin" type="number" inputmode="decimal" min="0" value="50">
 </div>
 </div><p class="muted" style="margin-top:10px">Основной расчёт выполняется от введённой взлётной массы. ALTN Fuel можно задать вручную, если расстояние в блоке ALTN не введено. При активном расчёте ALTN ручное топливо игнорируется и не суммируется с вычисленным.</p></details></div>
