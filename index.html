@@ -72,7 +72,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 </head><body>
-<details class="version-details title-details"><summary><h1 class="app-title"><span class="app-name">Fuel calculator</span><span class="aircraft-name">HS-125-800XP</span></h1></summary><div class="version-info"><div class="about-title">Fuel calculator HS-125-800XP</div><div class="about-version">Offline v3.7 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="sub">Топливный калькулятор. Использовать только для дополнительного расчёта. Версия 3.7.</div>
+<details class="version-details title-details"><summary><h1 class="app-title"><span class="app-name">Fuel calculator</span><span class="aircraft-name">HS-125-800XP</span></h1></summary><div class="version-info"><div class="about-title">Fuel calculator HS-125-800XP</div><div class="about-version">Offline v3.8 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="sub">Топливный калькулятор. Использовать только для дополнительного расчёта. Версия 3.8.</div>
 <div class="panel"><h2>Параметры полёта</h2><div class="grid">
 <div class="field-row">
 <label for="tow" class="field-caption left">Взлётная масса, lb</label>
@@ -100,12 +100,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <div class="hint" id="mainFLHint" aria-live="polite"></div><div class="hint" id="rangeHint" aria-live="polite"></div>
 <details id="altnDetails"><summary><span class="altn-summary-main"><span class="altn-summary-title">Запасной аэродром</span><span class="altn-summary-pill">Введи параметры</span><span id="altnState"></span></span></summary>
 <div class="grid">
-<div class="field-row"><label for="altnm" class="field-caption left">Расстояние до запасного, NM</label><label for="altfl" class="field-caption right">Эшелон полёта</label><input id="altnm" class="left" type="number" inputmode="decimal" min="1" max="1000" step="1" placeholder="150"><select id="altfl" class="right"><option value="50">FL050</option><option value="100">FL100</option><option value="150" selected>FL150</option><option value="190">FL190</option><option value="210">FL210</option><option value="230">FL230</option><option value="250">FL250</option><option value="270">FL270</option><option value="290">FL290</option><option value="310">FL310</option><option value="330">FL330</option><option value="350">FL350</option></select></div>
+<div class="field-row"><label for="altnm" class="field-caption left">Расстояние до запасного, NM</label><label for="altfl" class="field-caption right">Эшелон полёта</label><input id="altnm" class="left" type="number" inputmode="decimal" min="1" max="1000" step="1" placeholder="150"><select id="altfl" class="right"><option value="50">FL050</option><option value="100">FL100</option><option value="150" selected>FL150</option><option value="190">FL190</option><option value="210">FL210</option><option value="230">FL230</option><option value="250">FL250</option><option value="270">FL270</option><option value="280">FL280</option><option value="290">FL290</option><option value="300">FL300</option><option value="310">FL310</option><option value="320">FL320</option><option value="330">FL330</option><option value="340">FL340</option><option value="350">FL350</option></select></div>
 <div class="field-row"><label for="altwind" class="field-caption left">Ветер на эшелоне</label><label for="alttemp" class="field-caption right">Температура на эшелоне</label><select id="altwind" class="left"></select><select id="alttemp" class="right"></select></div>
 <div class="field-row single"><label for="altmass" class="field-caption left">Масса на ВПР, lb (оценка)</label><input id="altmass" class="left" type="number" inputmode="decimal" min="17000" max="28000" step="1" readonly placeholder="Авто после расчёта"></div>
 </div><div class="hint" id="altFLHint" aria-live="polite"></div><label class="alt-actions" for="altmanual"><input id="altmanual" type="checkbox">Ввести фактическую массу на ВПР вручную</label>
 <div class="hint" id="altMassHint">Примечание: Масса на 1500 ft в конце основного сектора берётся за основу расчёта как масса на ВПР.</div>
-<div class="hint">Чтобы выполнить расчёты без учёта запасного аэродрома — очистите расстояние до него. FL290–350: оценка по Sector LRC, профиль ухода приближённый.</div>
+<div class="hint">Чтобы выполнить расчёты без учёта запасного аэродрома — очистите расстояние до него. FL290–350: оценка по Sector LRC, профиль ухода приближённый. FL280: переходная оценка между Diversion FL270 и Sector LRC FL290; FL300, FL320, FL340 — интерполяция Sector LRC. Только вспомогательный расчёт.</div>
 </details>
 <button id="go">Рассчитать</button>
 <details id="reserveDetails"><summary>Топливные резервы и дополнительные параметры</summary><div class="grid" style="margin-top:12px">
@@ -152,7 +152,14 @@ const ceiling={350:[28000,28000,28000,28000,28000,28000,28000,28000],360:[28000,
 const ht=[1500,5000,10000],hw=[16000,17000,18000,19000,20000,21000,22000,23000,24000,25000,26000];
 const hf=[[[1038,1010,971],[1086,1057,1017],[1135,1105,1060],[1185,1154,1107],[1236,1204,1153],[1288,1250,1197],[1339,1297,1243],[1387,1343,1287],[1433,1388,1332],[1481,1434,1378],[1527,1481,1425]],[[1163,1131,1088],[1216,1184,1139],[1272,1239,1188],[1314,1280,1228],[1392,1356,1298],[1449,1406,1347],[1532,1484,1422],[1587,1536,1472],[1639,1588,1524],[1694,1641,1576],[1747,1694,1630]]];
 function bracket(arr,v){if(v<arr[0]-1e-7||v>arr[arr.length-1]+1e-7)throw Error('Значение за пределами таблиц POM: '+fmt(v,1));for(let a of arr)if(Math.abs(v-a)<1e-7)return [[a,1]];let j=arr.findIndex(a=>a>v);let q=(v-arr[j-1])/(arr[j]-arr[j-1]);return [[arr[j-1],1-q],[arr[j],q]];}
-function curves(m,fl,t,w){let a=[];for(const [T,pt] of bracket(m==='D'?[0]:ts,m==='D'?0:t))for(const [W,pw] of bracket(ws,w)){let k=[m,T,W,fl].join(',');let rows=DATA[k];if(!rows||!rows.length)throw Error('Нет таблицы для выбранного режима.');if(k==='L,20,20000,390')rows=rows.filter(r=>r[0]<=1500);a.push([rows,pt*pw]);}return a;}
+function curves(m,fl,t,w){
+  // Alternate only: interpolate on the common ESAD domain, never extrapolate.
+  if(m==='A'){
+    if(fl===280)return [...curves('D',270,0,w).map(([r,q])=>[r,q/2]),...curves('L',290,t,w).map(([r,q])=>[r,q/2])];
+    if([300,320,340].includes(fl))return [...curves('L',fl-10,t,w).map(([r,q])=>[r,q/2]),...curves('L',fl+10,t,w).map(([r,q])=>[r,q/2])];
+    throw Error('Нет таблицы для выбранного промежуточного эшелона ALTN.');
+  }
+  let a=[];for(const [T,pt] of bracket(m==='D'?[0]:ts,m==='D'?0:t))for(const [W,pw] of bracket(ws,w)){let k=[m,T,W,fl].join(',');let rows=DATA[k];if(!rows||!rows.length)throw Error('Нет таблицы для выбранного режима.');if(k==='L,20,20000,390')rows=rows.filter(r=>r[0]<=1500);a.push([rows,pt*pw]);}return a;}
 function at(rows,d){let ix=bracket(rows.map(r=>r[0]),d);let time=0,fuel=0;for(let [x,p] of ix){let r=rows.find(r=>r[0]===x);time+=r[1]*p;fuel+=r[2]*p;}return {time,fuel};}
 function interpolate(c,d){let time=0,fuel=0;for(const [rows,p] of c){let r=at(rows,d);time+=p*r.time;fuel+=p*r.fuel;}return {time,fuel};}
 function sector(m,fl,t,w,d,wind){let c=curves(m,fl,t,w),lo=Math.max(...c.map(a=>a[0][0][0])),hi=Math.min(...c.map(a=>a[0].at(-1)[0]));if(lo>hi)throw Error('Нет общего диапазона дальностей.');const ground=x=>x+wind*interpolate(c,x).time/60;let g0=ground(lo),g1=ground(hi);if(g1<g0||d<g0-1e-6||d>g1+1e-6)throw Error('Дистанция вне общего диапазона таблиц (примерно '+fmt(g0)+'–'+fmt(g1)+' NM при этой массе).');for(let i=0;i<46;i++){let mid=(lo+hi)/2;if(ground(mid)<d)lo=mid;else hi=mid;}let esad=(lo+hi)/2;return {...interpolate(c,esad),esad};}
@@ -237,7 +244,7 @@ function checkProfile(p,v){
   return {climb,descent,raw,cruise,light};
 }
 function profileResult(p){const v=solveSector(p);return {v,profile:checkProfile(p,v)};}
-function alternateParams(p,start,fl){return {mode:fl<=270?'D':'L',fl,temp:p.alt.temp,nm:p.alt.nm,wind:p.alt.wind<0?p.alt.wind*1.5:p.alt.wind*0.5,tow:start,correction:p.correction};}
+function alternateParams(p,start,fl){return {mode:fl<=270?'D':fl%20===0?'A':'L',fl,temp:p.alt.temp,nm:p.alt.nm,wind:p.alt.wind<0?p.alt.wind*1.5:p.alt.wind*0.5,tow:start,correction:p.correction};}
 function profileHint(profile){return 'Горизонтальный полёт: '+Math.floor(profile.cruise+1e-7)+' мин (оценка с запасом 2 мин).'+(profile.light?' Набор оценён по 19 000 lb.':'');}
 function applyFLAvailability(select,hint,check,pending=''){
   const previous=select.value;
