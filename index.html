@@ -100,7 +100,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 </head><body>
-<details class="version-details title-details"><summary><h1 class="app-title"><span class="app-name">Fuel calculator</span><span class="aircraft-name">HS-125-800XP</span></h1></summary><div class="version-info"><div class="about-title">Fuel calculator HS-125-800XP</div><div class="about-version">Offline v3.24 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="sub">Топливный калькулятор. Использовать только для дополнительного расчёта. Версия 3.24.</div>
+<details class="version-details title-details"><summary><h1 class="app-title"><span class="app-name">Fuel calculator</span><span class="aircraft-name">HS-125-800XP</span></h1></summary><div class="version-info"><div class="about-title">Fuel calculator HS-125-800XP</div><div class="about-version">Offline v3.25 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="sub">Топливный калькулятор. Использовать только для дополнительного расчёта. Версия 3.25.</div>
 <div class="panel"><h2>Параметры полёта</h2><div class="grid">
 <div class="field-row single">
 <label for="nm" class="field-caption left">Протяженность маршрута, NM</label>
@@ -119,7 +119,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <input class="right" id="correction" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0" aria-label="FUEL FLOW CORRECTION, %">
 </div>
 <div class="field-row">
-<label for="wind" class="field-caption left">Продольная составляющая ветра</label>
+<label for="wind" class="field-caption left">Headwind / Tailwind</label>
 <label for="temp" class="field-caption right">Δ ISA, °C</label>
 <select class="left" id="wind"></select>
 <select class="right" id="temp"></select>
@@ -130,7 +130,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <details id="altnDetails"><summary><span class="altn-summary-main"><span class="altn-summary-title">Запасной аэродром</span><span class="altn-summary-pill">Введи параметры</span><span id="altnState"></span></span></summary>
 <div class="grid">
 <div class="field-row"><label for="altnm" class="field-caption left">Расстояние до запасного, NM</label><label for="altfl" class="field-caption right">Эшелон полёта</label><input id="altnm" class="left" type="number" inputmode="decimal" min="1" max="1000" step="1" placeholder="150"><select id="altfl" class="right"><option value="50">FL050</option><option value="100">FL100</option><option value="150" selected>FL150</option><option value="190">FL190</option><option value="210">FL210</option><option value="230">FL230</option><option value="250">FL250</option><option value="270">FL270</option><option value="280">FL280</option><option value="290">FL290</option><option value="300">FL300</option><option value="310">FL310</option><option value="320">FL320</option><option value="330">FL330</option><option value="340">FL340</option><option value="350">FL350</option></select></div>
-<div class="field-row"><label for="altwind" class="field-caption left">Продольная составляющая ветра</label><label for="alttemp" class="field-caption right">Δ ISA, °C</label><select id="altwind" class="left"></select><select id="alttemp" class="right"></select></div>
+<div class="field-row"><label for="altwind" class="field-caption left">Headwind / Tailwind</label><label for="alttemp" class="field-caption right">Δ ISA, °C</label><select id="altwind" class="left"></select><select id="alttemp" class="right"></select></div>
 <div class="field-row single"><label for="altmass" class="field-caption left">Масса на ВПР, lb (оценка)</label><input id="altmass" class="left" type="number" inputmode="decimal" min="17000" max="28000" step="1" readonly placeholder="Авто после расчёта"></div>
 </div><div class="hint" id="altFLHint" aria-live="polite"></div><label class="alt-actions" for="altmanual"><input id="altmanual" type="checkbox">Ввести фактическую массу на ВПР вручную</label>
 <div class="hint" id="altMassHint" hidden></div>
