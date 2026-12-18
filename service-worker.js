@@ -1,5 +1,5 @@
 const PREFIX = 'hs125-fuel-' + self.registration.scope + '-';
-const CACHE = PREFIX + 'v3.25-hawker-icon1-zfw1-ui1-label1-reserves1-taxi1-altlabel1-note1-approach1-wind1'+'-feedback-3.26'+'-reply-3.27'+'-report-3.28';
+const CACHE = PREFIX + 'v3.25-hawker-icon1-zfw1-ui1-label1-reserves1-taxi1-altlabel1-note1-approach1-wind1'+'-feedback-3.26'+'-reply-3.27'+'-report-3.28'+'-format-3.29';
 const base = self.registration.scope;
 const urls = ['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'].map(p=>new URL(p,base).href);
 self.addEventListener('install', event => {
